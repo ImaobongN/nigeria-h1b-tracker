@@ -19,7 +19,8 @@ FEEDS = [
     gnews('"travel ban" Nigeria visa'),
     gnews('"Proclamation 10998" OR "39 countries" travel ban'),
     gnews('US embassy Abuja OR "Lagos consulate" visa'),
-    gnews('H-1B fee OR rule OR lottery USCIS'),
+    gnews('Nigerians "US visa" OR "U.S. visa"'),
+    gnews('Nigeria "travel ban" OR "visa ban" United States'),
     gnews('site:fragomen.com United States'),
     gnews('site:travel.state.gov OR site:uscis.gov H-1B OR "travel ban"'),
 ]
@@ -29,13 +30,14 @@ RELEVANT = re.compile(r"h-?1b|travel ban|proclamation|visa|uscis|consulate|embas
 # ...and must be about the United States.
 US = re.compile(r"h-?1b|uscis|\bu\.?s\.?\b|\busa\b|united states|america|state department|white house|trump|"
                 r"proclamation|travel ban|dhs|homeland security|green card|\bperm\b|\bopt\b", re.I)
-OTHER = re.compile(r"\b(uk|britain|canada|china|turkey|ireland|saudi|schengen|germany|german|korea|dubai|uae|"
+OTHER = re.compile(r"\b(t(ü|u)rkiye|uk|britain|canada|china|turkey|ireland|saudi|schengen|germany|german|korea|dubai|uae|"
                    r"australia|france|italy|spain|netherlands|qatar|japan|india's)\b", re.I)
+NG = re.compile(r"nigeri|lagos|abuja|proclamation 10998|39[- ]countr|banned countr", re.I)
 def relevant(title):
-    return bool(RELEVANT.search(title) and US.search(title) and not (OTHER.search(title) and not re.search(r"h-?1b|\bu\.?s\.?\b|united states", title, re.I)))
+    return bool(NG.search(title) and RELEVANT.search(title) and US.search(title) and not (OTHER.search(title) and not re.search(r"h-?1b", title, re.I)))
 TOPIC = [
     ("con", re.compile(r"abuja|lagos|consulate|embassy|appointment|interview|wait time", re.I)),
-    ("ban", re.compile(r"travel ban|proclamation|39 countries|restricted countr|entry ban", re.I)),
+    ("ban", re.compile(r"travel ban|visa ban|revok|proclamation|39 countries|restricted countr|entry ban", re.I)),
     ("h1b", re.compile(r"h-?1b|uscis|work visa|skilled worker|lottery|prevailing wage|perm", re.I)),
 ]
 PRIORITY = re.compile(
@@ -95,6 +97,9 @@ def main():
             old = json.load(open(OUT)).get("items", [])
             before = len(old)
             old = [i for i in old if relevant(i.get("title", ""))]
+            for i in old:  # re-classify with the current rules
+                i["topic"] = next((k for k, rx in TOPIC if rx.search(i["title"])), "h1b")
+                i["priority"] = 1 if PRIORITY.search(i["title"]) else 0
             pruned = before - len(old)
         except Exception:
             old = []
