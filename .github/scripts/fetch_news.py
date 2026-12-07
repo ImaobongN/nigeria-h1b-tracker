@@ -81,7 +81,7 @@ def parse(xml_bytes):
         summary = clean(text(it, "description"))
         if summary.startswith(title[:40]) or len(summary) < 40:
             summary = ""
-        topic = next((k for k, rx in TOPIC if rx.search(title)), "h1b")
+        topic = next((k for k, rx in TOPIC if rx.search(title)), "con")
         prio = 1 if PRIORITY.search(title) else 0
         out.append({"date": d, "topic": topic, "title": title[:220], "summary": summary[:300],
                     "source": source[:80], "url": link, "priority": prio})
@@ -89,6 +89,28 @@ def parse(xml_bytes):
 
 def norm(t):
     return re.sub(r"[^a-z0-9 ]", "", t.lower())[:80]
+
+STOP = set("the a an to of in on for and or over with as by at from us u s more than new is are its".split())
+def words(t):
+    return {w for w in re.findall(r"[a-z0-9]+", t.lower()) if w not in STOP and len(w) > 2}
+
+def dedupe(items):
+    """Drop near-duplicate headlines about the same story within 4 days (keeps the first, newest)."""
+    kept = []
+    for i in items:
+        wi = words(i["title"])
+        dup = False
+        for k in kept:
+            if abs((datetime.fromisoformat(k["date"]) - datetime.fromisoformat(i["date"])).days) > 4:
+                continue
+            wk = words(k["title"])
+            if wi and wk and len(wi & wk) / min(len(wi), len(wk)) >= 0.5:
+                dup = True
+                k["priority"] = max(k.get("priority", 0), i.get("priority", 0))
+                break
+        if not dup:
+            kept.append(i)
+    return kept
 
 def main():
     old = []
@@ -98,7 +120,7 @@ def main():
             before = len(old)
             old = [i for i in old if relevant(i.get("title", ""))]
             for i in old:  # re-classify with the current rules
-                i["topic"] = next((k for k, rx in TOPIC if rx.search(i["title"])), "h1b")
+                i["topic"] = next((k for k, rx in TOPIC if rx.search(i["title"])), "con")
                 i["priority"] = 1 if PRIORITY.search(i["title"]) else 0
             pruned = before - len(old)
         except Exception:
@@ -114,10 +136,10 @@ def main():
                     new.append(item)
         except Exception as e:
             print("feed failed:", f, e, file=sys.stderr)
-    if not new and not locals().get("pruned") and os.path.exists(OUT):
+    if not new and not locals().get("pruned") and os.path.exists(OUT) and len(dedupe(list(old))) == len(old):
         print("0 new; leaving feed unchanged")
         return
-    items = sorted(old + new, key=lambda i: i["date"], reverse=True)[:KEEP]
+    items = dedupe(sorted(old + new, key=lambda i: i["date"], reverse=True))[:KEEP]
     data = {"updated": datetime.now(timezone.utc).isoformat(timespec="minutes"), "items": items}
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     with open(OUT, "w") as fh:
