@@ -1,0 +1,175 @@
+{
+ "updated": "2026-12-07T04:12Z",
+ "board": [
+  [
+   "Immigrant visas (green card)",
+   "Suspended",
+   "red",
+   "Travel ban, since 1 Jan 2026"
+  ],
+  [
+   "B-1/B-2 visitor",
+   "Suspended",
+   "red",
+   "Travel ban, since 1 Jan 2026"
+  ],
+  [
+   "F, M, J student and exchange",
+   "Suspended",
+   "red",
+   "Travel ban, since 1 Jan 2026"
+  ],
+  [
+   "H-1B visa",
+   "Issuing",
+   "grn",
+   "Not covered by the ban; 199 issued Oct–Feb, down 60%"
+  ],
+  [
+   "USCIS hold on H-1B petitions",
+   "Vacated",
+   "amb",
+   "Court struck the hold Jun 2026; re-review of past approvals continues"
+  ],
+  [
+   "$100,000 H-1B payment",
+   "Blocked",
+   "amb",
+   "Courts bar collection; new proclamation runs to Sep 2027"
+  ],
+  [
+   "$103,265 cap petition fee",
+   "Proposed",
+   "amb",
+   "DHS proposal of 25 Aug 2026, not final"
+  ],
+  [
+   "Where to apply",
+   "Lagos only",
+   "ink",
+   "Routine visa services left Abuja on 1 Aug 2026; H-1B needs an in-person interview"
+  ]
+ ],
+ "watch": [
+  [
+   "",
+   "open",
+   "Any announcement that routine visas resume in Abuja. None so far.",
+   1
+  ],
+  [
+   "2026-12-11",
+   "est",
+   "Next 180-day review of the travel ban list is due. Watch for Nigeria moving lists.",
+   1
+  ],
+  [
+   "",
+   "pend",
+   "Premium processing rule text to be published in the Federal Register."
+  ],
+  [
+   "",
+   "pend",
+   "Final decision on the $103,265 cap-subject H-1B fee.",
+   1
+  ],
+  [
+   "2027-01-19",
+   "day",
+   "Comments close on the Labor Department PERM proposal."
+  ],
+  [
+   "2027-03-01",
+   "month",
+   "FY2028 H-1B registration, the second year of wage-weighted selection (typical timing)."
+  ],
+  [
+   "2027-09-21",
+   "day",
+   "Proclamation 11069 ($100k restriction) expires unless extended."
+  ]
+ ],
+ "pulse": [
+  [
+   "Fee confusion is the top theme",
+   "On Nairaland's H-1B sponsor thread, posters argue over whether the $100k fee applies and who it hits. Courts have blocked it; renewals were never covered.",
+   "Nairaland, Dec 2026",
+   "https://www.nairaland.com/post/140015358"
+  ],
+  [
+   "Few first-hand H-1B approvals posted",
+   "Public threads mostly show questions, sponsor hunting and plans rather than reported Lagos H-1B issuances, matching the small numbers (about 40 a month).",
+   "Nairaland and TechPeza figures",
+   "https://techpeza.com/us-visas-for-nigerians-fell-87-the-h-1b-fee-is-only-part-of-the-story/"
+  ],
+  [
+   "Interview logistics dominate",
+   "Applicants report long Lagos slots and passports held after interviews. Expect 6 to 10 weeks for an employment interview, then 5 to 10 business days for the passport.",
+   "Veripass, Dec 2026",
+   "https://blog.veripass.org/us-visa-stamping-in-nigeria-vs-third-country/"
+  ]
+ ],
+ "abuja": {
+  "status": "Routine visas suspended",
+  "color": "red",
+  "items": [
+   [
+    "1 Aug 2026",
+    "Routine visa processing moved to Lagos",
+    "Nairametrics",
+    "https://nairametrics.com/2026/07/31/u-s-ends-routine-visa-processing-in-abuja-from-august-1/"
+   ],
+   [
+    "18 Aug 2026",
+    "Routine nonimmigrant services suspended, no timeline",
+    "Legit.ng",
+    "https://www.legit.ng/world/us/1732134-us-embassy-abuja-announces-visa-applicants-appointment-dates-changed/"
+   ],
+   [
+    "21 Sep 2026",
+    "Embassy told applicants to recheck appointment dates after \"realignment\"",
+    "Legit.ng",
+    "https://www.legit.ng/world/us/1732134-us-embassy-abuja-announces-visa-applicants-appointment-dates-changed/"
+   ],
+   [
+    "Still open",
+    "A, G, C diplomatic/official and I media visas only",
+    "ThisDay",
+    "https://www.thisdaylive.com/2026/09/01/us-embassy-selected-visa-classes-still-processed-in-abuja/"
+   ],
+   [
+    "Resumes",
+    "No date announced. The State Department calls it a realignment to regional hubs and has not called it temporary.",
+    "",
+    ""
+   ]
+  ]
+ },
+ "lagos": {
+  "rows": [
+   [
+    "Petition workers (H-1B, L, O, P, Q)",
+    "< 0.5 month",
+    1
+   ],
+   [
+    "Students (F, M, J)*",
+    "< 0.5 month",
+    0
+   ],
+   [
+    "Visitors (B-1/B-2)*",
+    "1 month",
+    0
+   ],
+   [
+    "Crew and transit (C, D)",
+    "< 0.5 month",
+    0
+   ]
+  ],
+  "note": "State Department data as of 21 Jul 2026, before Abuja's caseload moved over. *Suspended for Nigerians by the ban. A Dec 2026 guide puts real employment-interview waits at 6 to 10 weeks. Excludes 221(g) processing.",
+  "noteUrl": "https://blog.veripass.org/us-visa-stamping-in-nigeria-vs-third-country/"
+ }
+}
