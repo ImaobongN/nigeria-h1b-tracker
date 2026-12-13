@@ -189,7 +189,7 @@ section.open .kid,footer.open .kid{animation:up .6s cubic-bezier(.2,.7,.2,1) bot
 <section class="band"><div class="wrap grid2">
 <div class="wcol">
 <h2>News wire</h2>
-<p class="sub">Only news that directly affects Nigerian nationals: Nigeria-specific visa news, the travel ban that covers Nigeria, and the Lagos and Abuja posts. Newest first.</p>
+<p class="sub">H-1B and US visa news, newest first. Anything tied to the 39-country travel ban is flagged top priority. Tap Nigeria for Nigeria-only news.</p>
 <div class="seg" role="group" aria-label="Time period"><span class="flab">Period</span>
 <button id="p-all" data-p="0" aria-pressed="true">View all</button>
 <button id="p-6" data-p="6" aria-pressed="false">Past 6 months</button>
@@ -200,6 +200,8 @@ section.open .kid,footer.open .kid{animation:up .6s cubic-bezier(.2,.7,.2,1) bot
 <button id="f-h1b" style="--c:var(--g)" data-f="h1b" aria-pressed="false">H-1B</button>
 <button id="f-ban" style="--c:#c62a22" data-f="ban" aria-pressed="false">Travel ban</button>
 <button id="f-con" style="--c:var(--mute)" data-f="con" aria-pressed="false">Consulate</button>
+<button id="f-ng" style="--c:#008751" data-f="ng" aria-pressed="false">Nigeria</button>
+<button id="f-pri" style="--c:var(--red)" data-f="pri" aria-pressed="false">Top priority</button>
 <input id="q" type="search" placeholder="Search the wire" aria-label="Search the wire">
 </div>
 <ul class="wire" id="wire"></ul>
@@ -285,8 +287,9 @@ let news=[
 ["2025-12-16","ban","Travel ban expanded from 19 to 39 countries","Nigeria added to the partial list alongside 15 other new countries.","Higher Ed Dive","he",1]];
 const NG=/nigeri|lagos|abuja|proclamation 10998|39[- ]countr|banned countr/i;
 const NOTUS=/t(ü|u)rkiye|turkey|schengen|\buk\b|canada|china|ireland|saudi|dubai|uae|germany|south korea/i;
-const ngDirect=n=>NG.test(n[2]+' '+n[3])&&!(NOTUS.test(n[2])&&!/h-?1b/i.test(n[2]));
-news=news.filter(ngDirect);
+const BANREL=/travel ban|travel-ban|proclamation 10998|39[- ]countr|banned countr|restricted countr/i;
+const ngDirect=n=>!(NOTUS.test(n[2])&&!/h-?1b/i.test(n[2]));
+news=news.filter(ngDirect);news.forEach(n=>{if(BANREL.test(n[2]+' '+n[3]))n[6]=1;});
 news.sort((a,b)=>b[0].localeCompare(a[0]));
 const fmt=d=>{const [y,m,dd]=d.split('-').map(Number);return new Date(y,m-1,dd).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})};
 const K={h1b:"H-1B",ban:"Travel ban",con:"Consulate"};
@@ -294,7 +297,7 @@ let F='all',Q='',P=0,N=0;
 const wire=document.getElementById('wire'),moreB=document.getElementById('more'),cnt=document.getElementById('cnt');
 const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 const cutoff=m=>{const d=new Date();d.setMonth(d.getMonth()-m);return iso(d)};
-const render=()=>{const q=Q.toLowerCase(),c=P?cutoff(P):'';const r=news.filter(n=>(F==='all'||n[1]===F)&&(!c||n[0]>=c)&&(!q||(n[2]+' '+n[3]).toLowerCase().includes(q)));const v=r;
+const render=()=>{const q=Q.toLowerCase(),c=P?cutoff(P):'';const r=news.filter(n=>(F==='all'||(F==='ng'?NG.test(n[2]+' '+n[3]):F==='pri'?!!n[6]:n[1]===F))&&(!c||n[0]>=c)&&(!q||(n[2]+' '+n[3]).toLowerCase().includes(q)));const v=r;
 wire.innerHTML=v.length?v.map(n=>`<li class="${n[6]?'pr':''}"><time datetime="${esc(n[0])}">${esc(fmt(n[0]))}</time><div><h3><span class="k k-${esc(n[1])}">${esc(K[n[1]])}</span>${n[6]?'<span class="k k-pri">Top priority</span>':''}${n[7]?'<span class="k k-auto">Auto</span>':''}${esc(n[2])}</h3>${n[3]?`<p>${esc(n[3])}</p>`:''}<div class="src">Source: <a href="${esc(L[n[5]]||n[5])}">${esc(n[4])}</a></div></div></li>`).join(''):'<li class="empty">No items match. Clear the search or pick View all.</li>';
 fit();};
 const aside=document.querySelector('main aside');
@@ -312,7 +315,7 @@ document.getElementById('q').addEventListener('input',e=>{Q=e.target.value;N=0;r
 const FEED='https://raw.githubusercontent.com/ImaobongN/nigeria-h1b-tracker/news-data/feed.json';
 const nt=t=>String(t).toLowerCase().replace(/[^a-z0-9 ]/g,'').slice(0,60);
 const loadFeed=()=>fetch(FEED+'?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(d=>{if(!d||!Array.isArray(d.items))return;const have=new Set(news.map(n=>nt(n[2])));let add=0;
-for(const i of d.items){if(!i||typeof i.url!=='string'||!/^https:\/\//.test(i.url)||!/^\d{4}-\d{2}-\d{2}$/.test(i.date)||!K[i.topic])continue;const k=nt(i.title);if(have.has(k)||!ngDirect([0,0,String(i.title),String(i.summary||'')]))continue;have.add(k);news.push([i.date,i.topic,String(i.title),String(i.summary||''),String(i.source||'News'),i.url,i.priority?1:0,1]);add++;}
+for(const i of d.items){if(!i||typeof i.url!=='string'||!/^https:\/\//.test(i.url)||!/^\d{4}-\d{2}-\d{2}$/.test(i.date)||!K[i.topic])continue;const k=nt(i.title);if(have.has(k)||!ngDirect([0,0,String(i.title),String(i.summary||'')]))continue;have.add(k);news.push([i.date,i.topic,String(i.title),String(i.summary||''),String(i.source||'News'),i.url,(i.priority||BANREL.test(i.title))?1:0,1]);add++;}
 if(add){news.sort((a,b)=>b[0].localeCompare(a[0]));render();}
 if(d.updated){const u=new Date(d.updated);if(!isNaN(u))document.getElementById('upd').textContent=u.toLocaleString('en-GB',{day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'});}}).catch(()=>{});
 loadFeed();setInterval(loadFeed,5*60*1000);

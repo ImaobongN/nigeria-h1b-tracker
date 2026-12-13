@@ -21,6 +21,10 @@ FEEDS = [
     gnews('US embassy Abuja OR "Lagos consulate" visa'),
     gnews('Nigerians "US visa" OR "U.S. visa"'),
     gnews('Nigeria "travel ban" OR "visa ban" United States'),
+    gnews('H-1B visa'),
+    gnews('"H-1B" fee OR rule OR lottery OR USCIS OR court'),
+    gnews('"travel ban" countries visa United States'),
+    gnews('"State Department" visa policy OR pause OR suspension'),
     gnews('site:fragomen.com United States'),
     gnews('site:travel.state.gov OR site:uscis.gov H-1B OR "travel ban"'),
 ]
@@ -34,12 +38,13 @@ OTHER = re.compile(r"\b(t(ü|u)rkiye|uk|britain|canada|china|turkey|ireland|saud
                    r"australia|france|italy|spain|netherlands|qatar|japan|india's)\b", re.I)
 NG = re.compile(r"nigeri|lagos|abuja|proclamation 10998|39[- ]countr|banned countr", re.I)
 def relevant(title):
-    return bool(NG.search(title) and RELEVANT.search(title) and US.search(title) and not (OTHER.search(title) and not re.search(r"h-?1b", title, re.I)))
+    return bool(RELEVANT.search(title) and US.search(title) and not (OTHER.search(title) and not re.search(r"h-?1b", title, re.I)))
 TOPIC = [
     ("con", re.compile(r"abuja|lagos|consulate|embassy|appointment|interview|wait time", re.I)),
     ("ban", re.compile(r"travel ban|visa ban|revok|proclamation|39 countries|restricted countr|entry ban", re.I)),
     ("h1b", re.compile(r"h-?1b|uscis|work visa|skilled worker|lottery|prevailing wage|perm", re.I)),
 ]
+BANREL = re.compile(r"travel ban|travel-ban|proclamation 10998|39[- ]countr|banned countr|restricted countr|nigeri.*\bban|\bban\b.*nigeri", re.I)
 PRIORITY = re.compile(
     r"nigeria.*(ban|suspend|restrict|lift|remov)|(ban|suspend|restrict|lift|remov).*nigeria|"
     r"travel ban (expand|lift|end|revis|review)|proclamation|abuja.*(resum|reopen|suspend)|"
@@ -82,7 +87,7 @@ def parse(xml_bytes):
         if summary.startswith(title[:40]) or len(summary) < 40:
             summary = ""
         topic = next((k for k, rx in TOPIC if rx.search(title)), "con")
-        prio = 1 if PRIORITY.search(title) else 0
+        prio = 1 if (PRIORITY.search(title) or BANREL.search(title)) else 0
         out.append({"date": d, "topic": topic, "title": title[:220], "summary": summary[:300],
                     "source": source[:80], "url": link, "priority": prio})
     return out
@@ -121,7 +126,7 @@ def main():
             old = [i for i in old if relevant(i.get("title", ""))]
             for i in old:  # re-classify with the current rules
                 i["topic"] = next((k for k, rx in TOPIC if rx.search(i["title"])), "con")
-                i["priority"] = 1 if PRIORITY.search(i["title"]) else 0
+                i["priority"] = 1 if (PRIORITY.search(i["title"]) or BANREL.search(i["title"])) else 0
             pruned = before - len(old)
         except Exception:
             old = []
