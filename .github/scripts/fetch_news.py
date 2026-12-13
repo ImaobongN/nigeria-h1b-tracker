@@ -34,7 +34,7 @@ RELEVANT = re.compile(r"h-?1b|travel ban|proclamation|visa|uscis|consulate|embas
 # ...and must be about the United States.
 US = re.compile(r"h-?1b|uscis|\bu\.?s\.?\b|\busa\b|united states|america|state department|white house|trump|"
                 r"proclamation|travel ban|dhs|homeland security|green card|\bperm\b|\bopt\b", re.I)
-OTHER = re.compile(r"\b(t(ü|u)rkiye|uk|britain|canada|china|turkey|ireland|saudi|schengen|germany|german|korea|dubai|uae|"
+OTHER = re.compile(r"\b(europe|t(ü|u)rkiye|uk|britain|canada|china|turkey|ireland|saudi|schengen|germany|german|korea|dubai|uae|"
                    r"australia|france|italy|spain|netherlands|qatar|japan|india's)\b", re.I)
 NG = re.compile(r"nigeri|lagos|abuja|proclamation 10998|39[- ]countr|banned countr", re.I)
 def relevant(title):
@@ -45,6 +45,7 @@ TOPIC = [
     ("h1b", re.compile(r"h-?1b|uscis|work visa|skilled worker|lottery|prevailing wage|perm", re.I)),
 ]
 BANREL = re.compile(r"travel ban|travel-ban|proclamation 10998|39[- ]countr|banned countr|restricted countr|nigeri.*\bban|\bban\b.*nigeri", re.I)
+NOTBAN = re.compile(r"ebola|europe|schengen", re.I)
 PRIORITY = re.compile(
     r"nigeria.*(ban|suspend|restrict|lift|remov)|(ban|suspend|restrict|lift|remov).*nigeria|"
     r"travel ban (expand|lift|end|revis|review)|proclamation|abuja.*(resum|reopen|suspend)|"
@@ -87,7 +88,7 @@ def parse(xml_bytes):
         if summary.startswith(title[:40]) or len(summary) < 40:
             summary = ""
         topic = next((k for k, rx in TOPIC if rx.search(title)), "con")
-        prio = 1 if (PRIORITY.search(title) or BANREL.search(title)) else 0
+        prio = 1 if (PRIORITY.search(title) or (BANREL.search(title) and not NOTBAN.search(title))) else 0
         out.append({"date": d, "topic": topic, "title": title[:220], "summary": summary[:300],
                     "source": source[:80], "url": link, "priority": prio})
     return out
@@ -126,7 +127,7 @@ def main():
             old = [i for i in old if relevant(i.get("title", ""))]
             for i in old:  # re-classify with the current rules
                 i["topic"] = next((k for k, rx in TOPIC if rx.search(i["title"])), "con")
-                i["priority"] = 1 if (PRIORITY.search(i["title"]) or BANREL.search(i["title"])) else 0
+                i["priority"] = 1 if (PRIORITY.search(i["title"]) or (BANREL.search(i["title"]) and not NOTBAN.search(i["title"]))) else 0
             pruned = before - len(old)
         except Exception:
             old = []

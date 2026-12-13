@@ -286,7 +286,7 @@ let news=[
 ["2026-01-01","ban","Travel ban takes effect; USCIS holds petitions from banned countries","Nigeria partially restricted. Memo PM-602-0194 paused H-1B, L-1, O-1 and green card adjudications for nationals of the 39 countries.","JQK Law","jq",1],
 ["2025-12-16","ban","Travel ban expanded from 19 to 39 countries","Nigeria added to the partial list alongside 15 other new countries.","Higher Ed Dive","he",1]];
 const NG=/nigeri|lagos|abuja|proclamation 10998|39[- ]countr|banned countr/i;
-const NOTUS=/t(ü|u)rkiye|turkey|schengen|\buk\b|canada|china|ireland|saudi|dubai|uae|germany|south korea/i;
+const NOTUS=/europe|t(ü|u)rkiye|turkey|schengen|\buk\b|canada|china|ireland|saudi|dubai|uae|germany|south korea/i;
 const BANREL=/travel ban|travel-ban|proclamation 10998|39[- ]countr|banned countr|restricted countr/i;
 const ngDirect=n=>!(NOTUS.test(n[2])&&!/h-?1b/i.test(n[2]));
 news=news.filter(ngDirect);news.forEach(n=>{if(BANREL.test(n[2]+' '+n[3]))n[6]=1;});
@@ -315,7 +315,7 @@ document.getElementById('q').addEventListener('input',e=>{Q=e.target.value;N=0;r
 const FEED='https://raw.githubusercontent.com/ImaobongN/nigeria-h1b-tracker/news-data/feed.json';
 const nt=t=>String(t).toLowerCase().replace(/[^a-z0-9 ]/g,'').slice(0,60);
 const loadFeed=()=>fetch(FEED+'?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(d=>{if(!d||!Array.isArray(d.items))return;const have=new Set(news.map(n=>nt(n[2])));let add=0;
-for(const i of d.items){if(!i||typeof i.url!=='string'||!/^https:\/\//.test(i.url)||!/^\d{4}-\d{2}-\d{2}$/.test(i.date)||!K[i.topic])continue;const k=nt(i.title);if(have.has(k)||!ngDirect([0,0,String(i.title),String(i.summary||'')]))continue;have.add(k);news.push([i.date,i.topic,String(i.title),String(i.summary||''),String(i.source||'News'),i.url,(i.priority||BANREL.test(i.title))?1:0,1]);add++;}
+for(const i of d.items){if(!i||typeof i.url!=='string'||!/^https:\/\//.test(i.url)||!/^\d{4}-\d{2}-\d{2}$/.test(i.date)||!K[i.topic])continue;const k=nt(i.title);if(have.has(k)||!ngDirect([0,0,String(i.title),String(i.summary||'')]))continue;have.add(k);news.push([i.date,i.topic,String(i.title),String(i.summary||''),String(i.source||'News'),i.url,(i.priority||(BANREL.test(i.title)&&!/ebola|europe|schengen/i.test(i.title)))?1:0,1]);add++;}
 if(add){news.sort((a,b)=>b[0].localeCompare(a[0]));render();}
 if(d.updated){const u=new Date(d.updated);if(!isNaN(u))document.getElementById('upd').textContent=u.toLocaleString('en-GB',{day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'});}}).catch(()=>{});
 loadFeed();setInterval(loadFeed,5*60*1000);
