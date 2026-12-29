@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T18:41+00:00",
+ "updated": "2026-12-29T23:56+00:00",
  "items": [
   {
    "date": "2026-12-29",
@@ -287,7 +287,7 @@
    "summary": "",
    "source": "USCIS (.gov)",
    "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxOWVhvbDJyWDh3V1dhZi1mUW9ZaWp1M1JKT1NZWEdkYlFNVWx1QzFYVjQ4dW11Uzd4MkpXdWJjQVpSdDhaLVRyb3N1OGFLLVpwWml6WkFyTHJjNUZaZVFpaGJRRkhvWnJJcFQ3Nl93OUdkSHFYanhPblBDbTB4N1lUZDQtYUQ0aUVhWHV1VFgtWHdkd0JGVXNXRVRGZ2dHLWEySTZTdVdDekxqMnB0eklyVVBn?oc=5",
-   "priority": 1
+   "priority": 0
   },
   {
    "date": "2026-12-26",
@@ -747,6 +747,15 @@
    "source": "TechJuice",
    "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxNcDdKNGF4WmpSZlpRSlpYOUdHRk90Y0l5NUdDeDNJWGZOdXE5Z1YyUjgydVd4N2R0OE93eTBuNng1ek5sVG5HWS1kV05IRWp3OXd2ZVBvT0J2TUE5OVBxS2IyZWpXMk0tcVhEXzFPcDR6UWdhVFhjYWpZbnljZC1hQWY1eGNuZw?oc=5",
    "priority": 0
+  },
+  {
+   "date": "2026-12-21",
+   "topic": "h1b",
+   "title": "USCIS Benefits Hold Appeal: 20 States Urge First Circuit to Affirm",
+   "summary": "",
+   "source": "immigration-analytics.com",
+   "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxPS1E4X3c4QkdRM1Q4V2xNWXYyLTBsSnNWbmxQd1ltSjBNWEVMaTFXQmJmTWFCby1ldEZCR2xVbmpLNVZpZXJOa3NwTWRrZy1sQWQ5eXpQbFFzdlRLN01lazFGcWw2ZDZ2NmNkMmtSVkJqalVRQVpiWDNhVGJZcS1aaGpwTDl2Qi1MSEs1MUlLTQ?oc=5",
+   "priority": 1
   },
   {
    "date": "2026-12-20",
@@ -2690,15 +2699,6 @@
    "summary": "",
    "source": "Fair Observer",
    "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxPU1hodUZJZVAtTGRzU0dCdWVzYmdLSl9QR2d5ZkRvSnhnZTRFV1A1VlJFaHlDWGVqWl84ckNSOWVzRTg4TVMzcE45a1gxb1dUZm90UmpzdUpsT3d5U1NUVFFiMkVLVFBDenNMY0R3LUNqdDhxanZPSnEyQzlQSS1EWkhpVWNzOWN4ckxzRDlWZjlJM09Xbmt2XzlWRjBFWjVFSVVWUHM4RGxYa3FvcHI1Z2VZOEJHOE54RlZRcTV3SlIwVlB1?oc=5",
-   "priority": 0
-  },
-  {
-   "date": "2026-12-07",
-   "topic": "h1b",
-   "title": "H-1B visa — Trump Administration Launches Major Crackdown on H-1B Visas and PERM Green Cards",
-   "summary": "",
-   "source": "The Korea Daily",
-   "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE1sWDNxenBSd1BtMk9tRGRTRkFQSWdRb0lOOFN1VDB6d2FsRms5bVJxQlRhc0hRQ0IzaXpfU25kMTNod1BEdnAwc3lsWDV0Sk9UMEZfUUNkTUJudVl2aGdfQg?oc=5",
    "priority": 0
   }
  ]
