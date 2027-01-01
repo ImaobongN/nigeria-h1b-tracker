@@ -1,6 +1,15 @@
 {
- "updated": "2027-01-01T17:45+00:00",
+ "updated": "2027-01-01T23:09+00:00",
  "items": [
+  {
+   "date": "2027-01-01",
+   "topic": "con",
+   "title": "State Department highlights 2026 milestones in Venezuela, Arctic security and visa enforcement",
+   "summary": "",
+   "source": "Florida’s Voice",
+   "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPemt4ZDJwUWhtdGszMUtObkJXdHRPbE0zR2pjQ0ZDNzE1SmV3Y2p6S2dXLUdGSXBwWHBNNF95RTAxT2lkUk9xbndRR29ORDB1TjlMMjY2Mm1fYVlsYnF0MEQ4dXUzdXUtdFF2VTlSOWJUNUp5MWcyVXJzSENIdVhpWHdIQnp5QkYtX2VOVk9VbFcwaEZxT29OME5WSm8xZ01PX1VTX0JMdEY3d2ZlNzhrZ1JDRVV1bllKdUE?oc=5",
+   "priority": 0
+  },
   {
    "date": "2026-12-31",
    "topic": "h1b",
@@ -17,6 +26,15 @@
    "summary": "",
    "source": "3News",
    "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE51aUpyQ0RUQV8wRmxIVldwb3RtcUFjNGRaTzgyRGJ1bFNSenltX1ZjdEpLMlVYcVdrUnEtV1FVa2Zub1lMSWVZTGRRNnRrWjl1bFZuMzNXNkNnU1pYOVJCTS0xMnRMdzNZWjFnRlRtVzAyTVk?oc=5",
+   "priority": 0
+  },
+  {
+   "date": "2026-12-31",
+   "topic": "h1b",
+   "title": "H-1B denials rise in the US: Why Indian workers could face tougher extensions and job switches",
+   "summary": "",
+   "source": "The Economic Times",
+   "url": "https://news.google.com/rss/articles/CBMi7AFBVV95cUxOb3dOUDktYlc4NC01LTdZSzN5ZEtLSjBlTXI4Q3NuOXVVeTN5eXQ2bTRnSy1RVHAzb2xqaXk5NFkteWFYZmpoMVJLRHRTdVpnMmJ5Vm1VZUpZQzVGQVpFbXVjTm9JRTEyMmhLeUJiNEVFbklwZVhyeG5XaDI2Rk5iV29HTkJIYnZRUC0teEdtMWpqQnA0OFJKZWxfYkdWUlJjcklQUzYwM3d2UGJQcUpUN2t3dUJDS2tUVW1lMlVwbTNxTXI5UVhGZHBJbHhKZmR1STEybkJ6RWVBQlhWS3VVUUNRSlR6RXF0ZXhhNdIB8gFBVV95cUxNamhTSlc0UzVlSTlNMWR0RVRuQjFoR2lxRF90RnNBUUk3cHMyd201Y2V5NHJjYUgza05NcmFvQWdFYm1QTEp2bDFTX3Y4d3BzOFpzS1gxekgyQUpsV2xGWHZfY1RnbWstS0l1ckZ3bkRYZVRTNjh6cXM3bnMxSUFXdjdrVnBsMDlOc0Z3c0ZCOG9naHhUdUF6MHRoMzdjS3IyOUg2c2tBLUZOTTktMlBLZ2p6X3NfcWZmMk01YlNyN3Y0WGpsdklRZm1RaDBVelhkbHlxZTBCM21xWUdJdU5nbWNUVmJwaXF2SzRIOFppTDc2QQ?oc=5",
    "priority": 0
   },
   {
@@ -2681,24 +2699,6 @@
    "summary": "",
    "source": "USCIS (.gov)",
    "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxOUGVXdE1yRWtTTUQzUUFMeGk4VnNQRURIZXhrQUZrUUxSci1fbGdreDVYaldHYVdQbENNdlA0ZmdzMTh4VkdKMnVRTXI4U25FQWNQdU5SNlRZcnlQNTlfREE0am1TejVvTWIzc0hONF85NzNqNXE1U25FYjJMTHdsNVBSa0N6UzFjMGRqVm90QzVzbkt6V191a1hmX1Qtc2FMMXIyLVJB?oc=5",
-   "priority": 0
-  },
-  {
-   "date": "2026-12-09",
-   "topic": "con",
-   "title": "State Department Expands Passport Access, but Visa Waits Lag Behind",
-   "summary": "",
-   "source": "Skift",
-   "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxNMUFTQ2FDQzZBNERSaDl0b2RrdnhfT2hPMmp2Vkh1MUtJVngzLUN3d3hjZUhKYWNHX3BzZk1RSHB2SW5zYzFfa3VoSVQ4ekVXY3lkdTQyd2lIWTItMnhib1NxRElhU1pGSXlCU0dvcGNrM0JWS1drY2JxMmV1OWtsQmJLc0E?oc=5",
-   "priority": 0
-  },
-  {
-   "date": "2026-12-09",
-   "topic": "h1b",
-   "title": "H-1B visa curbs to student exodus: MEA says India-US ties face pressure",
-   "summary": "",
-   "source": "Business Standard",
-   "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxQOFgzTlRjRTFyazBublpFbkQ4ZWZLVTFsYXpfc2YzQU1KR1FLVFE3NFZtTXNkYWQyYzF1ZFFSYlZPbzViWmdnSDM2VUx3dElXcDhhQW1JX3pOV0h1dXIzMm5aOURCc0ZWeF9OdHMtUmhLcHFWYVBYRzIxWC15RFVVN0ZIQ25VREJTdS01V291NHZiRnhFdlZCUGZURzRGbDVSTm1wRmVCdl85ZExSNDFtUjBXaTZBU3NfcVRsNG5TOFhobXBMcjNZV1ZWYTlQNFc3S3fSAdcBQVVfeXFMT1NqOEdKM3pkQ2RUWXA2aF9RMmwzNVdjblBVYWFWVEJTQVgxaFZPSEhKMjNpcXRPeUZYck96UUhpSG82d255WnpaSHJQN0VvbnRxdUMtQlpMOGRtYXpsSGtWcXdSc2NWcklTelZpdEpYb0txQU9OVWp3dlJwaVZaVDc3SmRlaEd4amoxZzVldEZLay1tMGEwSXVzTzBYaVo1aXBjMzh6dXU3ZGNLR0wzb2VZZnRkNE9Ga1ZsalFYN2cyanNhRDlQQzFaS21LTVVMQWFlbVRFX0E?oc=5",
    "priority": 0
   }
  ]
